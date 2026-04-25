@@ -1,0 +1,89 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Do u?</title>
+    <style>
+      h1 {
+        text-align: center;
+        margin: 100px;
+        border: 10px solid black;
+        background-color: rgb(199, 118, 203);
+      }
+      body {
+        background-color: pink;
+        margin: 0;
+        overflow: hidden;
+        transform-origin: top left;
+      }
+      button:hover {
+        box-shadow:
+          0 0 200px #1c05ce,
+          0 0 200px #3c02dc84;
+      }
+
+      nav {
+        border: none;
+        border-radius: 999px;
+        padding: auto;
+        margin: 10px;
+        color: blue;
+        text-align: center;
+        box-shadow: purple;
+      }
+      button {
+        padding: 40px 40px;
+        height: 100px;
+        justify-content: center;
+        border: none;
+        background: rgb(43, 22, 90);
+        color: white;
+        border-radius: 50px;
+        margin-left: 100px;
+        margin-right: 90px;
+        border: 5px solid black;
+      }
+      #no {
+        background-color: red;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>do u love me ?</h1>
+    <nav>
+      <button id="yes"><b>yes</b></button>
+      <button id="no"><b>No!</b></button>
+    </nav>
+    <audio id="sound" src="C:\Users\S USER\Desktop\for html\html first step\prank\audio\Green Screen Happy Happy Happy Cat Meme.mp3"></audio>
+    <script>
+      const noBtn = document.getElementById("no");
+
+      document.addEventListener("mousemove", (e) => {
+        const rect = noBtn.getBoundingClientRect();
+
+        const btnX = rect.left + rect.width / 2;
+        const btnY = rect.top + rect.height / 2;
+
+        const distance = Math.hypot(e.clientX - btnX, e.clientY - btnY);
+
+        if (distance < 80) {
+          const x = Math.random() * (window.innerWidth - rect.width);
+          const y = Math.random() * (window.innerHeight - rect.height);
+
+          noBtn.style.position = "absolute";
+          noBtn.style.left = x + "px";
+          noBtn.style.top = y + "px";
+        }
+      });
+
+      const yesBtn = document.getElementById("yes");
+      const sound = document.getElementById("sound");
+
+      yesBtn.addEventListener("click", () => {
+        sound.play();
+
+       
+      });
+    </script>
+  </body>
+</html>
